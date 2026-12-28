@@ -1325,6 +1325,22 @@ footer,
   @media (max-width:480px){ .rank-tools{gap:8px;} .rank-when{font-size:12px;text-align:right;line-height:1.25;} .rank-refresh{padding:0 13px;} }
   .rank-card{max-width:760px;}
 
+  /* ---------- Desafios: usa a largura toda da tela ---------- */
+  .topnav-inner{max-width:1760px;}
+  .wrap.ch-wide{max-width:1760px;}
+  @media (min-width:721px){ .wrap.ch-wide{padding:0 32px;} }
+  .ch-wide .ch-tracks{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));}
+  .ch-top{display:grid;gap:16px;margin:20px 0 6px;}
+  .ch-top .xp-summary,.ch-top .flame-card{margin:0;max-width:none;}
+  @media (min-width:1080px){ .ch-top{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);} }
+  @media (min-width:1080px) and (max-width:1320px){ .ch-top .flame-card{grid-template-columns:auto 1fr;} .ch-top .flame-week{grid-column:1/-1;justify-content:space-between;} }
+  @media (min-width:1280px){ .ch-wide .ch-tracks.five{grid-template-columns:repeat(5,minmax(0,1fr));} }
+  /* perguntas e resultado: centralizados, sem vazio só de um lado */
+  .ch-run > .ch-run-head,.ch-run > .ch-card,.ch-run > .ch-result,.ch-run > .xp-summary{width:100%;max-width:820px;margin-left:auto;margin-right:auto;}
+  .ch-run > .ch-card-wide{max-width:1080px;}
+  @media (min-width:600px){ .ch-wide .ch-tracks:has(> .elite){grid-template-columns:repeat(2,minmax(0,1fr));} }
+  @media (min-width:1080px){ .ch-wide .ch-tracks:has(> .elite){grid-template-columns:repeat(4,minmax(0,1fr));} }
+
 </style>
 </head>
 <body>
@@ -5769,8 +5785,7 @@ window.__bootIAA = function(){
     if(awardWeek(w)) saveProgress(); /* dias somados de dois aparelhos */
     var n = Math.min(WEEK_DAYS, weekDaysPlayed(w)), r = timedResult('w', w, 'semana'), dots = '';
     for(var i = 0; i < WEEK_DAYS; i++) dots += '<i class="' + (i < n ? 'on' : '') + '"></i>';
-    return flameCardHTML() +
-      '<div class="timed-head"><h3>' + __S[1371] + '</h3><span>' + __S[1372] + '</span></div>' +
+    return '<div class="timed-head"><h3>' + __S[1371] + '</h3><span>' + __S[1372] + '</span></div>' +
       '<div class="ch-tracks">' + DAILY.map(function(x){ return timedCardHTML('d', x); }).join('') + '</div>' +
       '<div class="timed-head"><h3>' + __S[1373] + '</h3><span>' + __S[1374] + '</span></div>' +
       '<div class="ch-tracks">' + timedCardHTML('w', WEEKLY) +
@@ -5847,12 +5862,12 @@ window.__bootIAA = function(){
     return '' +
       __S[1394] +
       '<p class="sub">' + __S[1395] + '</p>' +
-      renderXPSummary() +
+      '<div class="ch-top">' + renderXPSummary() + flameCardHTML() + '</div>' +
       renderTimedSection() +
       '<div class="timed-head"><h3>' + __S[1396] + '</h3><span>' + __S[1397] + '</span></div>' +
       '<div class="ch-hint">' + __S[1398] +
         ' <button class="ch-link" data-route="conquistas">' + __S[1399] + '</button></div>' +
-      '<div class="ch-tracks">' + tracksHtml + '</div>' +
+      '<div class="ch-tracks five">' + tracksHtml + '</div>' +
       renderEliteSection();
   }
 
@@ -5917,7 +5932,7 @@ window.__bootIAA = function(){
   function renderDesafios(){
     return '' +
     navBar('desafios') +
-    '<div class="section" style="border-bottom:none;"><div class="wrap">' +
+    '<div class="section" style="border-bottom:none;"><div class="wrap ' + (challengeRun ? 'ch-run' : 'ch-wide') + '">' +
       (challengeRun ? renderDesafiosRun() : renderDesafiosHub()) +
     '</div></div>' +
     footerHTML();

@@ -8319,7 +8319,7 @@ window.__bootIAA = function(){
       if(t.length < 5){ err.textContent = __S[2306]; tx.focus(); return; }
       send.disabled = true; send.textContent = __S[1514];
       sbRpc('submit_report', {p_kind:reportDraft.kind, p_text:t, p_page:(window.location.hash || '#/').slice(0, 60), p_device:deviceText().slice(0, 160)}).then(function(r){
-        if(r && r.ok){ reportDraft = {kind:'bug', text:''}; b.q('.box-in').innerHTML = '<div class="notice"><div class="notice-icon" aria-hidden="true">💌</div><h2>' + __S[2307] + '</h2><p>' + (currentUserId ? __S[2308] : __S[2309]) + '</p><div class="notice-btns"><button class="btn primary" data-done>' + __S[1058] + '</button></div></div>'; var d = b.q('[data-done]'); d.addEventListener('click', b.close); d.focus(); return; }
+        if(r && r.ok){ reportDraft = {kind:'bug', text:''}; b.q('.box-in').innerHTML = '<div class="notice"><div class="notice-icon" aria-hidden="true">🤝</div><h2>' + __S[2307] + '</h2><p>' + (currentUserId ? __S[2308] : __S[2309]) + '</p><div class="notice-btns"><button class="btn primary" data-done>' + __S[1058] + '</button></div></div>'; var d = b.q('[data-done]'); d.addEventListener('click', b.close); d.focus(); return; }
         throw r;
       }).catch(function(r){ send.disabled = false; send.textContent = __S[2305]; err.textContent = r && r.error === 'too_many' ? __S[2310] : __S[2311]; });
     });

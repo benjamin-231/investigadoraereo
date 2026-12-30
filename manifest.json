@@ -1,7 +1,7 @@
 {
   "id": "/",
   "name": "Investigador Aéreo",
-  "short_name": "Investigador",
+  "short_name": "Investigador Aéreo",
   "description": "Investigue acidentes aéreos reais: evidências, desafios e ranking.",
   "lang": "pt-BR",
   "start_url": "/",

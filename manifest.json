@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "Investigador Aéreo",
+  "short_name": "Investigador",
+  "description": "Investigue acidentes aéreos reais: evidências, desafios e ranking.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0d0d12",
+  "theme_color": "#0d0d12",
+  "categories": ["education", "games"],
+  "icons": [
+    { "src": "/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Desafios de hoje", "url": "/#/desafios", "icons": [{ "src": "/icone-192.png", "sizes": "192x192" }] },
+    { "name": "Catálogo", "url": "/#/catalogo", "icons": [{ "src": "/icone-192.png", "sizes": "192x192" }] }
+  ]
+}
